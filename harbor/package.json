@@ -1,0 +1,26 @@
+{
+  "name": "harbor",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Self-hosted cloud download manager: torrents, usenet and web downloads with streaming, automation and privacy controls",
+  "type": "module",
+  "license": "GPL-3.0-or-later",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --no-warnings --test --test-reporter=spec test/*.test.js"
+  },
+  "dependencies": {
+    "archiver": "^8.0.0",
+    "fast-xml-parser": "^5.12.1",
+    "parse-torrent": "^11.0.24",
+    "qrcode": "^1.5.4",
+    "webtorrent": "^3.0.21"
+  },
+  "devDependencies": {
+    "bittorrent-tracker": "^11.2.3",
+    "create-torrent": "^6.1.3"
+  }
+}

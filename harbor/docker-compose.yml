@@ -1,0 +1,12 @@
+services:
+  harbor:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:8080"   # put a TLS reverse proxy (Caddy, nginx, Traefik) in front of this
+    volumes:
+      - ./data:/data
+    environment:
+      HARBOR_TRUST_PROXY: "1"   # only when a reverse proxy sets X-Forwarded-For / X-Forwarded-Proto
+    # Route torrent traffic through a VPN container if you want your server's IP kept out of swarms:
+    # network_mode: "service:gluetun"
